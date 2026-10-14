@@ -32,6 +32,7 @@ Alle aktiven Projekte, Technologien und aktueller Stand. Stand: August 2026.
   - Regelwerk-Verlauf (`strategy_ruleset_history` — alte Versionen werden gesichert)
   - Trade-Plan-Bewertung im neuen Trade: Screenshot + Kerzen vor Entry → KI prüft gegen Regelwerk
 - Candle-Toggle im KI Review: kompakt (max. 150 Kerzen) oder vollständig
+- **MMT-Automation-Sync (seit 2026-10-14):** Trades aus den beiden MMT-Automation-Pipelines (Deribit BTC testnet, Propr HYPE/Hyperliquid paper challenge — siehe Codespace-Memory `project_mmt_deribit_automation_pipeline`/`project_mmt_propr_automation_pipeline`) werden automatisch in dieselben Tabellen geschrieben wie manuell erfasste Trades. Eigene `trading_accounts`-Einträge ("Deribit BTC (Automation)", "Propr HYPE (Automation)") und `strategy_profiles`-Einträge ("SMC Visualizer – Deribit BTC (Automation)" / "– Propr HYPE (Automation)") trennen sie sauber von manuellen Trades, tauchen aber in derselben Analytics-Ansicht auf. Schreibender Zugriff ausschließlich über die Supabase-Edge-Functions der Automation (Service-Role), nicht über die App selbst — aus App-Sicht sind diese Trades read-only.
 
 ### Supabase-Tabellen (wichtigste)
 | Tabelle | Zweck |
