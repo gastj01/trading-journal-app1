@@ -58,6 +58,7 @@ export interface Trade {
   notes: string
   ki_notes: string | null
   ki_sample_reviewed_at: string | null
+  needs_reflection: boolean
   screenshot_path: string | null
   chart_time_label: string | null
   trade_data_quality: string | null
@@ -69,6 +70,7 @@ export interface Trade {
   partial_profits?: PartialProfit[]
   management_events?: ManagementEvent[]
   tags?: TradeTag[]
+  reflection?: TradeReflection
 }
 
 export interface PartialProfit {
@@ -109,6 +111,24 @@ export interface TradeTag {
   trade_id: string
   tag_id: string
   tag?: TagDefinition
+}
+
+export interface ReflectionMessage {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+export interface TradeReflection {
+  id: string
+  user_id: string
+  trade_id: string
+  deviated_from_plan: boolean | null
+  summary: string | null
+  // display-only, never resent as prompt context — see trade_reflections
+  // migration comment / project memory for the cost reasoning.
+  raw_transcript: ReflectionMessage[] | null
+  created_at: string
+  updated_at: string
 }
 
 export interface StrategyProfile {

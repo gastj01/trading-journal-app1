@@ -39,21 +39,24 @@ export default function TradeDetailScreen() {
   const [kiError, setKiError] = useState<string | null>(null)
   const [kiSaved, setKiSaved] = useState(false)
   const [kiFullCandles, setKiFullCandles] = useState(false)
+  const [hasReflection, setHasReflection] = useState(false)
 
   useEffect(() => {
     async function load() {
-      const [{ data: t }, { data: tp }, { data: ev }, { data: tagAssign }, { data: clResponses }] = await Promise.all([
+      const [{ data: t }, { data: tp }, { data: ev }, { data: tagAssign }, { data: clResponses }, { data: refl }] = await Promise.all([
         supabase.from('trades').select('*').eq('id', id).single(),
         supabase.from('trade_partial_profits').select('*').eq('trade_id', id).order('label'),
         supabase.from('trade_management_events').select('*').eq('trade_id', id).order('event_time'),
         supabase.from('trade_tag_assignments').select('*, tag:trade_tag_definitions(*)').eq('trade_id', id),
         supabase.from('trade_checklist_responses').select('*, item:strategy_checklist_items(*)').eq('trade_id', id),
+        supabase.from('trade_reflections').select('id').eq('trade_id', id).maybeSingle(),
       ])
       setTrade(t)
       setTps(tp ?? [])
       setEvents(ev ?? [])
       setTags((tagAssign ?? []).map((a: any) => a.tag).filter(Boolean))
       setChecklistResponses(clResponses ?? [])
+      setHasReflection(!!refl)
       const { data: { user } } = await supabase.auth.getUser()
       if (user) {
         const { data: tdefs } = await supabase.from('trade_tag_definitions').select('*').eq('user_id', user.id)
@@ -449,6 +452,21 @@ VORHANDENE TAGS: ${tagList}
           </PressFix>
           {kiError ? <Text style={{ color: '#ef4444', fontSize: 12, marginTop: 6 }}>{kiError}</Text> : null}
         </View>
+
+        {trade.status === 'closed' && (trade.needs_reflection || hasReflection) && (
+          <View style={s.section}>
+            <PressFix
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#1a1a2d', borderRadius: 10, padding: 12, borderWidth: 1, borderColor: '#818cf833' }}
+              onPress={() => router.push(`/trade/reflect/${id}`)}
+            >
+              <Feather name="message-circle" size={15} color="#818cf8" />
+              <Text style={{ color: '#818cf8', fontSize: 13, fontWeight: '600', flex: 1 }}>
+                {hasReflection ? 'Nachbesprechung ansehen' : 'Nachbesprechung starten'}
+              </Text>
+              {hasReflection && <Feather name="check" size={14} color="#22c55e" />}
+            </PressFix>
+          </View>
+        )}
 
         <View style={s.section}>
           <Text style={s.sectionTitle}>OHLCV Analyse</Text>
