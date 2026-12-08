@@ -62,6 +62,7 @@ export default function DashboardScreen() {
   const winRate = closed.length > 0 ? (wins.length / closed.length) * 100 : 0
   const totalR = rValues.reduce((a, b) => a + b, 0)
 
+  const needsReflection = trades.filter(t => t.status === 'closed' && t.needs_reflection)
   const recent = trades.filter(t => t.status === 'closed').slice(0, 5)
 
   return (
@@ -139,6 +140,17 @@ export default function DashboardScreen() {
               <Text style={s.sectionTitle}>Offene Positionen</Text>
             </View>
             {open.map(t => <TradeRow key={t.id} trade={t} onPress={() => router.push(`/trade/${t.id}`)} />)}
+          </View>
+        )}
+
+        {/* Needs Reflection */}
+        {needsReflection.length > 0 && (
+          <View style={s.section}>
+            <View style={s.sectionHeader}>
+              <Feather name="message-circle" size={16} color="#60a5fa" />
+              <Text style={s.sectionTitle}>Nachbesprechung fehlt</Text>
+            </View>
+            {needsReflection.map(t => <TradeRow key={t.id} trade={t} onPress={() => router.push(`/trade/${t.id}`)} />)}
           </View>
         )}
 
