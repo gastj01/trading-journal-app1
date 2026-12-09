@@ -23,9 +23,23 @@ export default function DashboardScreen() {
     })
   }
 
+  // Best-effort: pull in any new/closed manual Propr trades before loading
+  // the trade list, so the home tab doesn't wait up to 10 minutes for the
+  // next cron tick. Never blocks the screen on failure (offline, function
+  // cold start, etc.) - the cron job still covers it either way.
+  async function triggerPropSync() {
+    try {
+      await supabase.functions.invoke('mmt-propr-manual-sync', { body: {} })
+    } catch {
+      // ignored - cron job covers this regardless
+    }
+  }
+
   async function load() {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
+
+    await triggerPropSync()
 
     const [{ data: accs }, { data: trd }, { data: evData }] = await Promise.all([
       supabase.from('trading_accounts').select('*').eq('user_id', user.id).eq('is_default', true).single(),
