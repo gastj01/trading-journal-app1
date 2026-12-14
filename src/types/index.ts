@@ -31,6 +31,7 @@ export interface TradingAccount {
   is_active: boolean
   default_risk_percent: number
   default_leverage: number
+  max_drawdown_usd: number | null
   created_at: string
   updated_at: string
 }

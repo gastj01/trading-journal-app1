@@ -109,7 +109,11 @@ export default function NewTradeScreen() {
       const next = { ...f, [key]: value }
       if (!next.position_size) return next
       const acc = accounts.find(a => a.id === f.account_id)
-      const balance = acc?.initial_balance ?? 0
+      // Funded/prop accounts ("Fremdgeld"): risk is sized against the real
+      // max-drawdown budget, not the nominal challenge balance - losing
+      // that much ends the account, the rest was never really "yours" to
+      // risk. Falls back to initial_balance for own-money accounts.
+      const balance = acc?.max_drawdown_usd ?? acc?.initial_balance ?? 0
       if (balance <= 0) return next
       const entry = parseFloat(next.entry_price) || 0
       const sl = parseFloat(next.stop_loss) || 0
@@ -314,7 +318,7 @@ Bewerte auf Deutsch:
     const sl = parseFloat(form.stop_loss)
     const riskPct = parseFloat(form.risk_percent)
     const acc = accounts.find(a => a.id === form.account_id)
-    const riskAmount = acc ? (acc.initial_balance * riskPct) / 100 : 0
+    const riskAmount = acc ? ((acc.max_drawdown_usd ?? acc.initial_balance) * riskPct) / 100 : 0
     const riskPerUnit = Math.abs(entry - sl)
     const posSize = form.position_size
       ? parseFloat(form.position_size)
@@ -407,7 +411,7 @@ Bewerte auf Deutsch:
 
   // Live calculation
   const selectedAcc = accounts.find(a => a.id === form.account_id)
-  const calcBalance = selectedAcc?.initial_balance ?? 0
+  const calcBalance = selectedAcc?.max_drawdown_usd ?? selectedAcc?.initial_balance ?? 0
   const calcEntry = parseFloat(form.entry_price) || 0
   const calcSL = parseFloat(form.stop_loss) || 0
   const calcRiskPct = parseFloat(form.risk_percent) || 0

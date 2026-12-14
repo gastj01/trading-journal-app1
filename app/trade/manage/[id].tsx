@@ -125,8 +125,8 @@ export default function ManageTradeScreen() {
     setPartialProfits(pp ?? [])
     if (!t) return
     setTrade(t)
-    const { data: acc } = await supabase.from('trading_accounts').select('initial_balance').eq('id', t.account_id).single()
-    if (acc) setAccountBalance(acc.initial_balance)
+    const { data: acc } = await supabase.from('trading_accounts').select('initial_balance, max_drawdown_usd').eq('id', t.account_id).single()
+    if (acc) setAccountBalance(acc.max_drawdown_usd ?? acc.initial_balance)
   }, [id])
 
   useEffect(() => { if (id) loadData() }, [id, loadData])

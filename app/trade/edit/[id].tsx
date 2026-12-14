@@ -83,7 +83,7 @@ export default function EditTradeScreen() {
       if (data.account_id) {
         const { data: acc } = await supabase.from('trading_accounts').select('*').eq('id', data.account_id).single()
         if (acc) {
-          setAccountBalance(acc.initial_balance)
+          setAccountBalance(acc.max_drawdown_usd ?? acc.initial_balance)
           setAccounts(prev => prev.some(a => a.id === acc.id) ? prev : [...prev, acc])
         }
       }
@@ -172,7 +172,7 @@ export default function EditTradeScreen() {
   function selectAccount(accId: string) {
     update('account_id', accId)
     const acc = accounts.find(a => a.id === accId)
-    if (acc) setAccountBalance(acc.initial_balance)
+    if (acc) setAccountBalance(acc.max_drawdown_usd ?? acc.initial_balance)
   }
 
   function selectStrategy(stratId: string) {
