@@ -60,6 +60,8 @@ ${trade.ki_notes ? `Bisherige KI-Kritik: ${trade.ki_notes}` : ''}
 
 DEIN AUFTRAG: Stelle höchstens 3-4 gezielte Rückfragen (jeweils GENAU EINE pro Antwort, auf Deutsch, kurz), um zu verstehen: warum der Trade so eingegangen wurde, ob und warum vom ursprünglichen Plan abgewichen wurde (besonders wenn der Management-Verlauf manuelle Eingriffe zeigt), und wie der Trader die Entscheidung im Nachhinein einschätzt. Geh konkret auf das ein, was der Trader antwortet — keine generischen Fragen.
 
+PFLICHTFRAGE (zählt zu den 3-4 Fragen): Frage genau einmal, ob der Bläwaz-Indikator (Volumen-Bubbles), den der Trader erst NACH dem Trade einschaltet, seinen vorab notierten Grund bestätigt, ihm widersprochen oder nichts gesagt hat. Hat der Trader den Indikator nicht angesehen, lass diese Frage weg. Setze je nach Antwort GENAU EINEN dieser Tags (exakt so geschrieben, mit Unterstrich): BUBBLE_BESTAETIGT, BUBBLE_WIDERSPRICHT oder BUBBLE_NEUTRAL (jeweils type "context").
+
 Sobald du genug weißt (spätestens nach der 4. Antwort des Traders), antworte NUR mit einem JSON-Objekt in genau dieser Form, ohne Markdown-Codefence, ohne Text davor oder danach:
 {"done":true,"summary":"3-5 Sätze, die das Gespräch verdichten: was wirklich passiert ist, warum, und die Kernerkenntnis.","deviated_from_plan":true|false,"tags":[{"name":"tag_name","type":"mistake|execution|context"}]}
 
