@@ -458,7 +458,7 @@ Bewerte auf Deutsch:
               style={[s.option, form.account_id === acc.id && s.optionActive]}
               onPress={() => update('account_id', acc.id)}
             >
-              <Text style={[s.optionText, form.account_id === acc.id && s.optionTextActive]}>{acc.name}</Text>
+              <Text allowFontScaling={false} style={[s.optionText, form.account_id === acc.id && s.optionTextActive]}>{acc.name}</Text>
             </PressFix>
           ))}
         </View>
@@ -466,10 +466,10 @@ Bewerte auf Deutsch:
         <Label text="Richtung" />
         <View key={`or-${winW}`} style={s.optionRow}>
           <PressFix style={[s.option, s.optionLong, form.side === 'long' && s.optionLongActive]} onPress={() => update('side', 'long')}>
-            <Text style={[s.optionText, form.side === 'long' && s.green]}>▲ LONG</Text>
+            <Text allowFontScaling={false} style={[s.optionText, form.side === 'long' && s.green]}>▲ LONG</Text>
           </PressFix>
           <PressFix style={[s.option, s.optionShort, form.side === 'short' && s.optionShortActive]} onPress={() => update('side', 'short')}>
-            <Text style={[s.optionText, form.side === 'short' && s.red]}>▼ SHORT</Text>
+            <Text allowFontScaling={false} style={[s.optionText, form.side === 'short' && s.red]}>▼ SHORT</Text>
           </PressFix>
         </View>
 
@@ -544,7 +544,7 @@ Bewerte auf Deutsch:
                 style={[s.option, !form.strategy_id && s.optionActive]}
                 onPress={() => { update('strategy_id', ''); setRulesExpanded(false); loadChecklistItems('') }}
               >
-                <Text style={[s.optionText, !form.strategy_id && s.optionTextActive]}>Keine</Text>
+                <Text allowFontScaling={false} style={[s.optionText, !form.strategy_id && s.optionTextActive]}>Keine</Text>
               </PressFix>
               {strategies.map(st => (
                 <PressFix
@@ -552,7 +552,7 @@ Bewerte auf Deutsch:
                   style={[s.option, form.strategy_id === st.id && s.optionActive]}
                   onPress={() => selectStrategy(st.id)}
                 >
-                  <Text style={[s.optionText, form.strategy_id === st.id && s.optionTextActive]}>{st.name}</Text>
+                  <Text allowFontScaling={false} style={[s.optionText, form.strategy_id === st.id && s.optionTextActive]}>{st.name}</Text>
                 </PressFix>
               ))}
             </View>
@@ -611,7 +611,7 @@ Bewerte auf Deutsch:
               style={[s.option, form.trade_data_quality === q.value && s.optionActive]}
               onPress={() => update('trade_data_quality', q.value)}
             >
-              <Text style={[s.optionText, form.trade_data_quality === q.value && s.optionTextActive]}>{q.label}</Text>
+              <Text allowFontScaling={false} style={[s.optionText, form.trade_data_quality === q.value && s.optionTextActive]}>{q.label}</Text>
             </PressFix>
           ))}
         </View>
