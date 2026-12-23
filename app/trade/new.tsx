@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { View, Text, TextInput, ScrollView, StyleSheet, Alert, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native'
+import { View, Text, TextInput, ScrollView, StyleSheet, Alert, KeyboardAvoidingView, Platform, ActivityIndicator, useWindowDimensions } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter } from 'expo-router'
 import { Feather } from '@expo/vector-icons'
@@ -22,6 +22,7 @@ const INTERVAL_MS: Record<string, number> = {
 }
 
 export default function NewTradeScreen() {
+  const { width: winW } = useWindowDimensions()
   const router = useRouter()
   const [accounts, setAccounts] = useState<TradingAccount[]>([])
   const [strategies, setStrategies] = useState<StrategyProfile[]>([])
@@ -450,7 +451,7 @@ Bewerte auf Deutsch:
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView style={s.scroll} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         <Label text="Konto" />
-        <View style={s.optionRow}>
+        <View key={`or-${winW}`} style={s.optionRow}>
           {accounts.map(acc => (
             <PressFix
               key={acc.id}
@@ -463,7 +464,7 @@ Bewerte auf Deutsch:
         </View>
 
         <Label text="Richtung" />
-        <View style={s.optionRow}>
+        <View key={`or-${winW}`} style={s.optionRow}>
           <PressFix style={[s.option, s.optionLong, form.side === 'long' && s.optionLongActive]} onPress={() => update('side', 'long')}>
             <Text style={[s.optionText, form.side === 'long' && s.green]}>▲ LONG</Text>
           </PressFix>
@@ -538,7 +539,7 @@ Bewerte auf Deutsch:
         {strategies.length > 0 && (
           <>
             <Label text="Strategie" />
-            <View style={s.optionRow}>
+            <View key={`or-${winW}`} style={s.optionRow}>
               <PressFix
                 style={[s.option, !form.strategy_id && s.optionActive]}
                 onPress={() => { update('strategy_id', ''); setRulesExpanded(false); loadChecklistItems('') }}
@@ -598,7 +599,7 @@ Bewerte auf Deutsch:
         )}
 
         <Label text="Datenqualität" />
-        <View style={s.optionRow}>
+        <View key={`or-${winW}`} style={s.optionRow}>
           {([
             { value: 'live', label: 'Live (exakt)' },
             { value: 'approx', label: 'Live (ca.)' },
@@ -698,7 +699,7 @@ Bewerte auf Deutsch:
                   <Text style={s.tagTypeLabel}>
                     {type === 'mistake' ? '⚠️ Fehler' : type === 'execution' ? '✅ Ausführung' : '📍 Kontext'}
                   </Text>
-                  <View style={s.optionRow}>
+                  <View key={`or-${winW}`} style={s.optionRow}>
                     {list.map(tag => (
                       <PressFix
                         key={tag.id}
@@ -768,7 +769,7 @@ const s = StyleSheet.create({
   input: { backgroundColor: '#1a1a1a', borderRadius: 10, padding: 12, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#2a2a2a' },
   row2: { flexDirection: 'row', gap: 8 },
   optionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  option: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#2a2a2a' },
+  option: { flexShrink: 0, maxWidth: '100%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#2a2a2a' },
   optionActive: { backgroundColor: '#1e3a2f', borderColor: '#22c55e' },
   optionLong: {},
   optionLongActive: { backgroundColor: '#052e16', borderColor: '#22c55e' },

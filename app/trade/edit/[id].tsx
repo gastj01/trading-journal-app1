@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { View, Text, TextInput, ScrollView, StyleSheet, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native'
+import { View, Text, TextInput, ScrollView, StyleSheet, Alert, ActivityIndicator, useWindowDimensions, KeyboardAvoidingView, Platform } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { PressFix } from '../../../src/components/PressFix'
 import { useRouter, useLocalSearchParams } from 'expo-router'
@@ -14,6 +14,7 @@ import { normalizeSymbol } from '../../../src/lib/binance'
 import type { Trade, TagDefinition, StrategyProfile, ChecklistItem, TradingAccount } from '../../../src/types'
 
 export default function EditTradeScreen() {
+  const { width: winW } = useWindowDimensions()
   const router = useRouter()
   const { id } = useLocalSearchParams<{ id: string }>()
   const [saving, setSaving] = useState(false)
@@ -425,7 +426,7 @@ export default function EditTradeScreen() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView style={s.scroll} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         <Text style={s.label}>Richtung</Text>
-        <View style={s.optionRow}>
+        <View key={`or-${winW}`} style={s.optionRow}>
           <PressFix style={[s.option, s.optionLong, form.side === 'long' && s.optionLongActive]} onPress={() => update('side', 'long')}>
             <Text style={[s.optionText, form.side === 'long' && s.green]}>▲ LONG</Text>
           </PressFix>
@@ -435,7 +436,7 @@ export default function EditTradeScreen() {
         </View>
 
         <Text style={s.label}>Status</Text>
-        <View style={s.optionRow}>
+        <View key={`or-${winW}`} style={s.optionRow}>
           <PressFix style={[s.option, form.status === 'open' && s.optionActive]} onPress={() => update('status', 'open')}>
             <Text style={[s.optionText, form.status === 'open' && s.optionTextActive]}>Offen</Text>
           </PressFix>
@@ -447,7 +448,7 @@ export default function EditTradeScreen() {
         {accounts.length > 0 && (
           <>
             <Text style={s.label}>Konto</Text>
-            <View style={s.optionRow}>
+            <View key={`or-${winW}`} style={s.optionRow}>
               {accounts.map(acc => (
                 <PressFix
                   key={acc.id}
@@ -546,7 +547,7 @@ export default function EditTradeScreen() {
         {strategies.length > 0 && (
           <>
             <Text style={s.label}>Strategie</Text>
-            <View style={s.optionRow}>
+            <View key={`or-${winW}`} style={s.optionRow}>
               <PressFix
                 style={[s.option, !form.strategy_id && s.optionActive]}
                 onPress={() => { update('strategy_id', ''); setRulesExpanded(false); loadChecklistItems('') }}
@@ -607,7 +608,7 @@ export default function EditTradeScreen() {
         )}
 
         <Text style={s.label}>Datenqualität</Text>
-        <View style={s.optionRow}>
+        <View key={`or-${winW}`} style={s.optionRow}>
           {([
             { value: 'live', label: 'Live (exakt)' },
             { value: 'approx', label: 'Live (ca.)' },
@@ -660,7 +661,7 @@ export default function EditTradeScreen() {
                   <Text style={s.tagTypeLabel}>
                     {type === 'mistake' ? '⚠️ Fehler' : type === 'execution' ? '✅ Ausführung' : '📍 Kontext'}
                   </Text>
-                  <View style={s.optionRow}>
+                  <View key={`or-${winW}`} style={s.optionRow}>
                     {list.map(tag => (
                       <PressFix
                         key={tag.id}
@@ -732,7 +733,7 @@ const s = StyleSheet.create({
   input: { backgroundColor: '#1a1a1a', borderRadius: 10, padding: 12, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#2a2a2a' },
   row2: { flexDirection: 'row', gap: 8 },
   optionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  option: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#2a2a2a' },
+  option: { flexShrink: 0, maxWidth: '100%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#2a2a2a' },
   optionActive: { backgroundColor: '#1e3a2f', borderColor: '#22c55e' },
   optionLong: {},
   optionLongActive: { backgroundColor: '#052e16', borderColor: '#22c55e' },
