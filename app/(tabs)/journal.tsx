@@ -293,7 +293,7 @@ const s = StyleSheet.create({
   chipActive: { backgroundColor: '#052e16', borderColor: '#22c55e' },
   chipText: { color: '#666', fontSize: 12, fontWeight: '600' },
   chipTextActive: { color: '#22c55e' },
-  hScroll: { maxHeight: 36 },
+  hScroll: { flexGrow: 0, flexShrink: 0, marginBottom: 4 },
   hScrollContent: { paddingHorizontal: 16, gap: 6, alignItems: 'center' },
   stratChip: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#2a2a2a' },
   stratChipActive: { backgroundColor: '#1e1a3a', borderColor: '#818cf8' },
