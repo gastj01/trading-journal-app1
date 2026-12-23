@@ -448,7 +448,7 @@ export default function EditTradeScreen() {
         {accounts.length > 0 && (
           <>
             <Text style={s.label}>Konto</Text>
-            <View key={`or-${winW}`} style={s.optionRow}>
+            <View key={`or-${winW}`} style={s.optionColumn}>
               {accounts.map(acc => (
                 <PressFix
                   key={acc.id}
@@ -547,7 +547,7 @@ export default function EditTradeScreen() {
         {strategies.length > 0 && (
           <>
             <Text style={s.label}>Strategie</Text>
-            <View key={`or-${winW}`} style={s.optionRow}>
+            <View key={`or-${winW}`} style={s.optionColumn}>
               <PressFix
                 style={[s.option, !form.strategy_id && s.optionActive]}
                 onPress={() => { update('strategy_id', ''); setRulesExpanded(false); loadChecklistItems('') }}
@@ -608,7 +608,7 @@ export default function EditTradeScreen() {
         )}
 
         <Text style={s.label}>Datenqualität</Text>
-        <View key={`or-${winW}`} style={s.optionRow}>
+        <View key={`or-${winW}`} style={s.optionColumn}>
           {([
             { value: 'live', label: 'Live (exakt)' },
             { value: 'approx', label: 'Live (ca.)' },
@@ -733,6 +733,9 @@ const s = StyleSheet.create({
   input: { backgroundColor: '#1a1a1a', borderRadius: 10, padding: 12, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#2a2a2a' },
   row2: { flexDirection: 'row', gap: 8 },
   optionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  // full-width chips: width comes from the row, not from measured text, so long
+  // names ("Range Backtest", "Market Monkey Live") can never wrap and clip
+  optionColumn: { flexDirection: 'column', gap: 6 },
   option: { flexShrink: 0, maxWidth: '100%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#2a2a2a' },
   optionActive: { backgroundColor: '#1e3a2f', borderColor: '#22c55e' },
   optionLong: {},
