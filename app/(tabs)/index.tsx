@@ -153,7 +153,7 @@ export default function DashboardScreen() {
               <Feather name="activity" size={16} color="#f59e0b" />
               <Text style={s.sectionTitle}>Offene Positionen</Text>
             </View>
-            {open.map(t => <TradeRow key={t.id} trade={t} onPress={() => router.push(`/trade/${t.id}`)} />)}
+            {open.map(t => <TradeRow key={t.id} trade={t} events={eventsByTradeId.get(t.id) ?? []} onPress={() => router.push(`/trade/${t.id}`)} />)}
           </View>
         )}
 
@@ -164,7 +164,7 @@ export default function DashboardScreen() {
               <Feather name="message-circle" size={16} color="#60a5fa" />
               <Text style={s.sectionTitle}>Nachbesprechung fehlt</Text>
             </View>
-            {needsReflection.map(t => <TradeRow key={t.id} trade={t} onPress={() => router.push(`/trade/${t.id}`)} />)}
+            {needsReflection.map(t => <TradeRow key={t.id} trade={t} events={eventsByTradeId.get(t.id) ?? []} onPress={() => router.push(`/trade/${t.id}`)} />)}
           </View>
         )}
 
@@ -172,7 +172,7 @@ export default function DashboardScreen() {
         <View style={s.section}>
           <Text style={s.sectionTitle}>Letzte Trades</Text>
           {recent.map(t => (
-            <TradeRow key={t.id} trade={t} onPress={() => router.push(`/trade/${t.id}`)} />
+            <TradeRow key={t.id} trade={t} events={eventsByTradeId.get(t.id) ?? []} onPress={() => router.push(`/trade/${t.id}`)} />
           ))}
         </View>
       </ScrollView>
@@ -190,11 +190,16 @@ function StatCard({ label, value, sub, positive }: { label: string; value: strin
   )
 }
 
-function TradeRow({ trade, onPress }: { trade: Trade; onPress: () => void }) {
+function TradeRow({ trade, events, onPress }: { trade: Trade; events: ManagementEvent[]; onPress: () => void }) {
   const isLong = trade.side === 'long'
-  const isWin = trade.exit_price != null && (
-    isLong ? trade.exit_price > trade.entry_price : trade.exit_price < trade.entry_price
-  )
+  // Win/loss from the weighted R (partial closes count), same as the Journal and
+  // trade detail. Falls back to the plain exit-vs-entry check only if R can't be computed.
+  const weightedR = trade.exit_price != null ? calcWeightedR(trade, events) : null
+  const isWin = weightedR != null
+    ? weightedR > 0
+    : trade.exit_price != null && (
+        isLong ? trade.exit_price > trade.entry_price : trade.exit_price < trade.entry_price
+      )
   const date = new Date(trade.opened_at).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })
   const [pressed, setPressed] = useState(false)
 
