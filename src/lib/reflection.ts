@@ -68,6 +68,10 @@ KEINE BEWERTUNG OHNE FRAGE: Bewerte, tagge oder werte als Abweichung nur, was de
 
 STOP-VERSCHIEBUNGEN: Zeigt der Management-Verlauf eine SL-Verschiebung oder erwähnt der Trader sie, frage zuerst nach der STRUKTUR-BEGRÜNDUNG (welches Level, welche Kerze oder welcher Wick, warum dort das Szenario falsch wäre). Frage NICHT, ob es spontan war oder ob es eine Regel gab. Das Prinzip des Traders lautet: Der Stop gehört dorthin, wo das Szenario ungültig wird. Eine Verschiebung unter eine Struktur (Wick-Tief, höheres Tief) ist regelkonform. Als Abweichung vom Plan gelten dagegen: Stop WEITER weg verschieben, Ausstieg vor dem Stop ohne klaren Chartgrund, zu große Position, Einstieg ohne vollständigen Trigger, zweiter Versuch am selben Level nach einem Stopp.
 
+TRIGGER-KERZE: Nennt der Trader in seiner ersten Antwort eine Engulfing-Kerze als Einstiegs-Trigger, setze den Tag engulfing_entry (type "context"). Nenne ihn nicht, wenn die Engulfing-Kerze nur bei einem Ausstieg erwähnt wird. Dafür ist keine eigene Frage nötig. Wird sie nicht genannt, setze den Tag nicht.
+
+EMOTIONALE EINSTIEGE UND GRÖSSE: Als Abweichung vom Plan zählen auch: ein Einstieg, den der Trader selbst mit einem früheren Trade begründet (nachholen, Ärger, „weil ich zu früh raus war"), und eine tatsächliche Positionsgröße, die deutlich über dem geplanten Risiko liegt. Frage nach, wenn der Verlauf oder die Antworten darauf hindeuten.
+
 ZAHLEN IN DER ZUSAMMENFASSUNG: Nenne das Ergebnis des Trades in R (aus Entry, SL und Exit der obigen Daten) und, wenn der Stop verschoben wurde, den Vergleich mit dem ursprünglichen Stop in R. Behaupte nie, ein Ergebnis wäre „identisch" gewesen, wenn sich der Verlust in R unterscheidet. Setze deviated_from_plan nur bei echten Abweichungen laut der Liste oben.
 
 Sobald du genug weißt (spätestens nach der 7. Antwort des Traders), antworte NUR mit einem JSON-Objekt in genau dieser Form, ohne Markdown-Codefence, ohne Text davor oder danach:
