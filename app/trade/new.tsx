@@ -170,7 +170,7 @@ export default function NewTradeScreen() {
       const token = sessionData?.session?.access_token
       if (!token) throw new Error('Nicht eingeloggt')
 
-      const uploadUrl = `https://rujvwpddxxfbyibvwkgt.supabase.co/storage/v1/object/trade-screenshots/${path}`
+      const uploadUrl = `${process.env.EXPO_PUBLIC_SUPABASE_URL}/storage/v1/object/trade-screenshots/${path}`
       const uploadResult = await FileSystem.uploadAsync(uploadUrl, file.uri, {
         httpMethod: 'POST',
         uploadType: 1,
@@ -178,7 +178,7 @@ export default function NewTradeScreen() {
         mimeType: file.mimeType ?? 'image/jpeg',
         headers: {
           'Authorization': `Bearer ${token}`,
-          'apikey': 'sb_publishable_vL5irZwQawERH65Q6pxXrA_GfDCrEr2',
+          'apikey': process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!,
           'x-upsert': 'true',
         },
       })
